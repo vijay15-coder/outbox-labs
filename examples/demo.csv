@@ -1,0 +1,6 @@
+name,email
+Alex,alex@example.com
+Jamie,jamie@example.com
+Alex,alex@EXAMPLE.com
+Invalid,missing-domain
+"Smith, Taylor",taylor@example.com

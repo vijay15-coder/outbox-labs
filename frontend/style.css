@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  font: 14px/1.5 Inter, "Segoe UI", Arial, sans-serif;
+  color: #142035;
+  --green: #009e40;
+  --mint: #e4f6eb;
+  --wash: #f4f7f5;
+  --muted: #66738a;
+  --border: #e9edf0;
+}
+button, select, .upload { cursor:pointer }
+button { display:inline-flex; align-items:center; gap:8px; transition:color .14s,background .14s }
+button:hover { color:var(--green) }
+button:disabled { opacity:.5; cursor:default }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visible, .upload:focus-within {
+  outline:2px solid var(--green); outline-offset:3px;
+}
+svg { width:17px; height:17px; stroke-width:1.7; flex-shrink:0 }
+input::placeholder, textarea::placeholder { color:#8794a7 }
+h1 { font-size:18px; font-weight:500; overflow-wrap:anywhere }
+small { color:var(--muted); font-size:11px }
+[role=alert] { color:#a03319; padding:12px 0 }
+.state { padding:12vh 18px; color:var(--muted); display:grid; justify-items:center; gap:20px }
+.login { width:min(100%,460px); padding:48px 52px; border-radius:10px; border:1px solid #dce4ea; text-align:center }
+.login h1 { font-weight:600; font-size:36px; color:#1c1e20; margin-bottom:22px }
+.google { background:var(--mint); border-radius:10px; display:flex; align-items:center; justify-content:center; gap:10px; height:46px }
+.google:hover { background:#d6f2e1 }
+.google span { font:bold 19px Arial; color:transparent; background:conic-gradient(#4285f4 25%,#34a853 0 47%,#fbbc05 0 68%,#ea4335 0 86%,#4285f4 0); background-clip:text }
+.shell { display:flex; padding:18px 18px 18px 10px; gap:30px; min-height:100vh }
+aside { width:clamp(218px,17vw,280px); flex-shrink:0 }
+.logo { font:bold 35px/1 monospace; letter-spacing:-3px; margin:0 10px 10px; color:#080808 }
+.profile { background:var(--wash); border-radius:15px; padding:10px 14px; gap:10px; width:100% }
+.profile img, .profile b { width:32px; height:32px; border-radius:50%; background:#d0efda; display:grid; place-items:center; flex-shrink:0 }
+.profile strong, .mail strong { font-weight:500 }
+.outlineButton { color:#008a37; border:1.5px solid var(--green); border-radius:999px; padding:6px 18px; justify-content:center; font-weight:500 }
+.outlineButton:hover { background:var(--green); color:white }
+.compose { width:100%; margin:10px 0 22px }
+nav small { margin-left:16px; color:#82898b }
+nav button { padding:8px 16px; width:100%; border-radius:11px; gap:12px }
+nav button[aria-current] { background:var(--mint); font-weight:600 }
+nav button span { font-size:12px; font-weight:400; color:var(--muted) }
+.tools, .search, .top, .settings, .row, .line, .upload, .report, .filter, .settings label {
+  display:flex; align-items:center; gap:16px;
+}
+.tools { margin:0 0 15px; color:#7787a2 }
+.tools button, .row > button:last-child { padding:6px }
+.search { width:min(620px,72%); background:var(--wash); padding:8px 17px; border-radius:30px; gap:7px }
+.search input { color:#22334a; width:100%; outline:none }
+.search:focus-within { box-shadow:0 0 0 2px #65c78d }
+.filter { padding:8px 18px; font-size:13px }
+.filter select, .line select { background:var(--wash); border-radius:6px; padding:6px 10px }
+.notice, .report { color:#08753b; padding:10px 18px }
+.row { padding:0 16px 0 22px; border-bottom:1px solid #f0f3f5; gap:10px }
+.row:hover { background:#fafcfb }
+.mail { min-width:0; flex:1; display:grid; grid-template-columns:minmax(140px,22%) 104px minmax(0,1fr) auto;
+  gap:12px; align-items:center; min-height:52px; text-align:left; font-size:13px }
+.row > button:last-child { color:#b3bfd1 }
+.row > button[aria-pressed=true] { color:#efaa2b }
+.badge { font-size:11px; font-weight:500; display:inline-flex; align-items:center; gap:5px; padding:3px 9px;
+  color:#b14600; background:#ffedd7; border-radius:20px; justify-self:start; white-space:nowrap }
+.badge.sent { background:#f1f3f6; color:#485367 }
+.failed, .uncertain { background:#ffeded; color:#a03928 }
+time, .preview { color:#8593ab }
+time { font-size:12px }
+.popup { background:white; border:1px solid var(--border); border-radius:9px; padding:14px;
+  position:absolute; right:0; top:100%; box-shadow:0 4px 20px #14203518; z-index:3 }
+.logout { width:100% }
+.top { padding:18px 24px; position:relative; gap:12px }
+.top svg { width:20px; height:20px }
+.editor .top .ml-auto { color:var(--green) }
+.editor form, .detail { width:min(76%,1140px); margin:20px auto; overflow-wrap:anywhere }
+.line { min-height:56px; border-bottom:1px solid var(--border); gap:18px; font-weight:500 }
+.line > label:first-child { width:44px; flex-shrink:0 }
+.line > input, .leads { flex:1; min-width:0; font-weight:400 }
+.line > input { margin-left:6px }
+.line select { margin-left:10px; max-width:78%; font-weight:400 }
+.leads { display:flex; align-items:center; gap:6px; flex-wrap:wrap; max-height:155px; overflow:auto; padding:6px 0 }
+.leads input { flex:1; min-width:112px; margin:4px }
+.leads span, .leads button { font-size:12px; border:1px solid #6fce93; border-radius:16px; padding:3px 8px; background:#f5fff7 }
+.upload { gap:6px; color:#008c35; white-space:nowrap; font-size:13px }
+.report { font-size:12px; padding-left:62px; flex-wrap:wrap }
+.settings { gap:24px; margin:16px 0; flex-wrap:wrap; font-size:13px }
+.settings label { gap:10px }
+.settings input { border:1px solid var(--border); padding:6px 9px; width:84px; border-radius:7px }
+.settings button { color:#058337 }
+textarea { width:100%; min-height:48vh; padding:20px; border-radius:9px; background:#fafafa; resize:vertical }
+.calendar { width:min(306px,94vw); right:22px; top:88%; font-size:13px; padding:18px }
+.calendar label, .calendar input { display:block; width:100%; margin:10px 0 4px }
+.calendar input { padding:8px; border:1px solid var(--border); border-radius:6px }
+.calendar > button { display:flex; width:100%; padding:8px 0; font-size:12px }
+.calendar > button:hover { background:var(--wash) }
+.detail p { margin-top:8px; color:var(--muted); font-size:13px }
+@media (max-width:1000px) {
+  .mail { grid-template-columns:minmax(0,1fr) auto; gap:4px 12px; padding:10px 0 }
+  .badge { justify-self:end }
+  .editor form, .detail { width:92% }
+}
+@media (max-width:720px) {
+  .shell { flex-direction:column; gap:18px; padding:14px }
+  aside { width:100%; display:grid; align-items:center; grid-template-columns:1fr minmax(0,2fr); gap:10px }
+  .logo { margin:0 }
+  nav { display:flex; grid-column:1/-1; gap:6px }
+  nav small { display:none }
+  nav button { padding:8px; gap:6px }
+  .compose { grid-column:1/-1; margin:0 }
+  .search { flex:1; min-width:0 }
+  .row { padding:0; gap:4px }
+  .row time { font-size:10px; max-width:105px }
+  .top { padding:14px 10px; flex-wrap:wrap }
+  .top h1 { font-size:15px }
+  .line { gap:8px }
+  .settings { gap:12px }
+  .calendar { right:3vw; top:100% }
+  .login { padding:36px 24px }
+}

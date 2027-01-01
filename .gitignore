@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+.npm-cache/
+*.log
+coverage/
+*.tsbuildinfo
+playwright-report/
+test-results/
+*.zip
+.audit-build-*/
